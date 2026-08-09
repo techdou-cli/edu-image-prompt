@@ -1,13 +1,6 @@
 ---
 name: edu-image-prompt
-description: >-
-  Generates structured 5-block image-generation prompts for educational visuals
-  from any knowledge point. Produces copy-paste-ready prompts optimized for
-  GPT Image 2, Nano Banana, and Midjourney with reliable Chinese text
-  rendering. Use when the user wants to turn a concept, lesson, or topic into
-  a knowledge card (图文卡片), infographic (知识地图), process diagram (流程图),
-  classroom illustration (课堂配图), or social-media study card (知识卡片), or
-  asks for a 生图 Prompt / AI 配图 / 教学素材.
+description: "Generates structured 5-block image-generation prompts for educational visuals from any knowledge point. Produces copy-paste-ready prompts optimized for GPT Image 2, Nano Banana, and Midjourney with reliable Chinese text rendering. Use when the user wants to turn a concept, lesson, or topic into a knowledge card (图文卡片), infographic (知识地图), process diagram (流程图), classroom illustration (课堂配图), or social-media study card (知识卡片), or asks for a 生图 Prompt / AI 配图 / 教学素材."
 ---
 
 # edu-image-prompt
