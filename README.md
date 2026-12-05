@@ -2,118 +2,59 @@
 
 <!-- techdou-show:begin -->
 
-![Edu Image Prompt — 把知识点写成教学配图提示词](.github/readme/techdou-show.webp)
+[English](README.en.md)
 
-把课程知识点拆成可画的内容，整理成可直接粘贴的五段式生图提示词，写清画布、内容模块、视觉风格和图中文字要求。
-
-[查看教学配图案例](references/examples.md)
-
-**可以这样问**
-
-> 帮我给初一讲义写一个水循环配图提示词，标出蒸发、凝结和降水，图中文字用中文。
+![Edu Image Prompt 项目配图](.github/readme/techdou-show.webp)
 
 <!-- techdou-show:end -->
 
-
-[English](#english) | [中文](#中文)
-
----
-
-<a id="english"></a>
-## English
-
-An Agent Skill that turns any knowledge point into a **ready-to-paste AI image generation prompt** — optimized for education scenarios with reliable Chinese text rendering.
-
-### When to use
-
-- Generate illustration prompts for lecture notes, slides, course materials
-- Visualize abstract concepts as images
-- Education-scene prompts that render Chinese reliably
-
----
-
-<a id="中文"></a>
-## 中文
-
-# Edu Image Prompt 🎨
-
-> 把任何知识点变成**可直接粘贴使用的 AI 生图 Prompt** — 专为教育场景优化，中文渲染可靠。
-
-[![Skill](https://img.shields.io/badge/AI%20Agent-Skill-blue)]()
-[![Models](https://img.shields.io/badge/Supports-GPT%20Image%202%20%7C%20Nano%20Banana%20%7C%20MJ%20v7-green)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](./LICENSE)
-
-## 它解决什么问题？
-
-教育内容创作者（老师、科普博主、课程设计师）经常需要为知识点配图。直接让 AI "画一张关于 X 的图"会得到漂亮但空洞的营销海报——文字乱码、信息缺失、没有教学价值。
-
-这个 skill 的核心价值：**把知识点转化为结构化的 5-block 生图 prompt**，让 AI 生成真正有教学意义、文字准确、布局清晰的配图。
-
-## 核心方法：5-Block 结构化 Prompt
-
-每个 prompt 都遵循这个经过 300+ 次生成验证的结构：
-
-```
-[1] CANVAS    — 尺寸、背景、主色调（先定画布再定内容）
-[2] HEADER    — 精确标题文本（引号包裹确保渲染准确）
-[3] BLOCKS    — 5-8 个教学内容模块
-[4] VISUAL    — 线条/图标/箭头/风格
-[5] CONSTRAINTS — 文本准确性约束 + 禁止项
-```
-
-**关键技巧**：每个中文字符串都用 `THE TEXT READS: "..."` 引号包裹 — 这是中文渲染准确性的最大杠杆（来自 OpenAI cookbook）。
+把知识点拆成能画出来的内容，交付一份可直接复制的五段式生图提示词。适用于讲义、课件、知识卡片、信息图和流程图。交付物是提示词和简短的设计说明。
 
 ## 快速开始
 
-```
-用户：把 RAG 讲给家长听，用生活类比
-       ↓
-Skill 执行 3 步 SOP：
-  Step 1: 风格设定（有默认值，不强制问询）
-  Step 2: 知识点拆解为 3-4 个可绘制的视觉目标 ← 关键步骤
-  Step 3: 生成 + 验证 + 输出（prompt 在最前面）
-       ↓
-输出：可直接粘贴到 GPT Image 2 / Nano Banana 的 prompt
-```
+在支持 Agent Skills 的宿主中加载 [SKILL.md](SKILL.md)，给出知识点、读者和用途。比如可以这样说：
 
-## 3 步工作流
+> 把检索增强生成（RAG）讲给家长听，用一个生活类比，写成适合讲义的中文配图提示词。
 
-| 步骤 | 做什么 | 为什么重要 |
-|------|--------|-----------|
-| **Step 1 风格设定** | 有默认值（科技AI/扁平UI/16:9/GPT Image 2），用户可覆盖 | 不阻塞，快速出图 |
-| **Step 2 拆解** | 用模板表格把知识点分解为 3-4 个**可绘制**的视觉目标 | 防止直接跳到 prompt 的 #1 错误 |
-| **Step 3 生成+交付** | 用 5-block 模板组装 → 验证 → 输出（prompt 优先） | 确保输出可直接复制使用 |
+默认用科技与 AI 风格、扁平界面、16:9 讲义画幅和 GPT Image 2。可以直接指定其他风格、比例或模型。查看[完整示例](references/examples.md)。
 
-## 支持的模型
+## 三步工作流
 
-| 模型 | 中文渲染 | 最佳场景 |
-|------|---------|---------|
-| **GPT Image 2** | ✅ 最佳 | 教育卡片、信息图（默认推荐） |
-| **Nano Banana** | ✅ 良好 | 快速批量生成系列卡片 |
-| **Midjourney v7** | ⚠️ 避免 CJK | 艺术插画、无文字背景图 |
+1. **定风格。** 根据用途选画幅、题材风格和模型。已有要求时沿用用户的设定。
+2. **拆知识点。** 写出 3–4 个可以画出来的目标，配上短标签，从模块池选用 5–8 个教学模块。
+3. **写提示词并检查。** 按五段模板组装，应用目标模型的写法。先交付完整提示词，再给设计说明。
 
-## 12 种内容模块
+可用模块包括定义、例子、步骤、对比、误区、类比、金句、评分、流程箭头、局部放大、警告和记忆口诀。抽象概念优先用类比说明。各类卡片的预设见[类型指南](references/type-guide.md)。
 
-从模块池中选 5-8 个组装成卡片：
+## 五段式提示词
 
-`定义` · `例子` · `步骤` · `对比` · `误区` · `类比` · `金句` · `评分` · `流程箭头` · `局部放大` · `警告` · `记忆口诀`
+~~~text
+[1] CANVAS          尺寸、背景、主色
+[2] HEADER          图上标题的准确文字
+[3] CONTENT BLOCKS  5–8 个教学模块及短标签
+[4] VISUAL          线条、图标、箭头与配色
+[5] CONSTRAINTS     文字准确性与禁止项
+~~~
 
-## 文档索引
+按[提示词规则](references/prompt-rules.md)，采用其中引用的 OpenAI Cookbook 写法，将每段要出现在图上的中文写成 `THE TEXT READS: "..."`。图中文字总量控制在 60 个汉字以内，单个视觉目标的标签控制在 8 字以内，并指定至少三级字号。模型实际输出的文字仍需核对。
 
-| 文档 | 内容 |
-|------|------|
-| [`SKILL.md`](./SKILL.md) | Agent 技能定义、4 步 SOP |
-| [`references/prompt-rules.md`](./references/prompt-rules.md) | 5-block 模板 + 文本渲染技巧 |
-| [`references/model-guide.md`](./references/model-guide.md) | GPT Image 2 / Nano Banana / MJ 适配 |
-| [`references/type-guide.md`](./references/type-guide.md) | 8 种预设类型 + 12 模块池 |
-| [`references/style-config.md`](./references/style-config.md) | 领域美学 + 调色板 |
-| [`references/examples.md`](./references/examples.md) | 3 个完整示例 |
-| [`references/output-format.md`](./references/output-format.md) | 输出格式规范 |
-| [`references/validation.md`](./references/validation.md) | 质量验证清单 |
-| [`references/troubleshooting.md`](./references/troubleshooting.md) | 6 种常见问题修复 |
-| [`REVIEW.md`](./REVIEW.md) | 质量自评 + Anthropic 合规清单 |
-| [`CHANGELOG.md`](./CHANGELOG.md) | 版本记录 |
+## 模型适配
 
-## License
+| 目标模型 | 提示词写法 |
+|---|---|
+| GPT Image 2 | 默认目标，适用于需要中文标签的知识卡片和信息图。 |
+| Nano Banana | 可用于系列卡片，保持布局和短标签一致。 |
+| Midjourney v7 | 用于无中文图中文字的插画或背景，按需要设置 `--ar`。 |
 
-[MIT](./LICENSE)
+各模型的写法见[模型指南](references/model-guide.md)。生成图像时需要另有相应工具，本技能只准备文案。
+
+## 文档
+
+- [风格、画幅与调色](references/style-config.md)
+- [提示词交付格式](references/output-format.md)
+- [验证清单](references/validation.md)和[常见问题](references/troubleshooting.md)
+- [质量自评](REVIEW.md)和[版本记录](CHANGELOG.md)
+
+## 许可证
+
+[MIT](LICENSE)。
