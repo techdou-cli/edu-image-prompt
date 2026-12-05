@@ -1,5 +1,20 @@
 # Edu Image Prompt 🎨 | 教育配图 Prompt
 
+<!-- techdou-show:begin -->
+
+![Edu Image Prompt — 把知识点写成教学配图提示词](.github/readme/techdou-show.webp)
+
+把课程知识点拆成可画的内容，整理成可直接粘贴的五段式生图提示词，写清画布、内容模块、视觉风格和图中文字要求。
+
+[查看教学配图案例](references/examples.md)
+
+**可以这样问**
+
+> 帮我给初一讲义写一个水循环配图提示词，标出蒸发、凝结和降水，图中文字用中文。
+
+<!-- techdou-show:end -->
+
+
 [English](#english) | [中文](#中文)
 
 ---
